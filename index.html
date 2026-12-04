@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board Theory — Bespoke Grazing Boards & Platters in the UAE</title>
+  <meta name="description" content="Board Theory crafts artisanal grazing boards, curated pairings and bespoke event tables across the UAE. Order on WhatsApp." />
+  <meta name="theme-color" content="#FDE9A2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            butter: '#FDE9A2',
+            ivory: '#FFF9E6',
+            terracotta: '#E06D1B',
+            terracottaDark: '#C55C12',
+            espresso: '#3A2312',
+            ochre: '#9E5B18',
+            star: '#F2B21B'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            warm: '0 24px 60px -20px rgba(158, 91, 24, 0.35)',
+            card: '0 12px 36px -18px rgba(58, 35, 18, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { overflow-x: hidden; }
+    body { -webkit-font-smoothing: antialiased; }
+    section[id] { scroll-margin-top: 84px; }
+    .star { color: #E06D1B; }
+    .divider { display: flex; align-items: center; gap: 1rem; color: #E06D1B; }
+    .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: rgba(224, 109, 27, 0.35); }
+    .field {
+      width: 100%; min-height: 48px; border-radius: 0.75rem;
+      border: 1px solid rgba(224, 109, 27, 0.3); background: #FDE9A2;
+      padding: 0.75rem 1rem; color: #3A2312; font-size: 16px;
+      appearance: none; -webkit-appearance: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field:focus { outline: none; border-color: #E06D1B; box-shadow: 0 0 0 3px rgba(224, 109, 27, 0.18); }
+    select.field {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E06D1B' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem;
+    }
+    input[type="date"].field::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+    .field.invalid { border-color: #B3261E; }
+    @keyframes flash { 0%,100% { box-shadow: 0 0 0 0 rgba(224,109,27,0); } 40% { box-shadow: 0 0 0 6px rgba(224,109,27,0.25); } }
+    .flash { animation: flash 1.2s ease-out 1; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+  </style>
+</head>
+
+<body class="bg-butter font-sans text-espresso">
+
+  <!-- ============ HEADER ============ -->
+  <header id="top" class="sticky top-0 z-50 bg-butter/90 backdrop-blur-md border-b border-terracotta/15">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
+      <!-- Logo: staggered split-line, after BT_logo.jpg -->
+      <a href="#top" aria-label="Board Theory — home" class="block w-[112px] shrink-0 leading-none text-terracotta sm:w-[128px]">
+        <span class="block text-right text-[19px] font-bold tracking-[0.06em] sm:text-[22px]">BOAR<span class="relative">D<span class="absolute -left-[5px] top-1/2 -translate-y-1/2 text-[10px] text-star" aria-hidden="true">✦</span></span></span>
+        <span class="my-[5px] block h-[2px] w-full bg-terracotta"></span>
+        <span class="block text-left text-[17px] font-normal tracking-[0.05em] sm:text-[19px]">THEORY</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-8 text-sm font-medium text-espresso/80 md:flex">
+        <a href="#theory" class="transition hover:text-terracotta">The Theory</a>
+        <a href="#boards" class="transition hover:text-terracotta">The Boards</a>
+        <a href="#occasions" class="transition hover:text-terracotta">Occasions</a>
+        <a href="#order" class="transition hover:text-terracotta">Order</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/971525805533" target="_blank" rel="noopener"
+           class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-4 text-[13px] font-semibold text-ivory shadow-card transition hover:bg-terracottaDark sm:px-5 sm:text-sm">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2Zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-.99.24-3.33-.69-2.81-1.11-4.6-3.98-4.74-4.17-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.31.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.23.55.78 1.91.85 2.05.07.14.11.3.02.48-.09.18-.14.3-.28.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.16-.18.69-.8.88-1.08.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.32.07.12.07.67-.18 1.36Z"/></svg>
+          <span class="hidden min-[400px]:inline">Order on WhatsApp</span><span class="min-[400px]:hidden">Order</span>
+        </a>
+        <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-terracotta/30 text-espresso md:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" aria-label="Mobile" class="hidden border-t border-terracotta/15 bg-butter md:hidden">
+      <div class="mx-auto flex max-w-6xl flex-col px-5 py-2 text-base font-medium">
+        <a href="#theory" class="flex min-h-[48px] items-center border-b border-terracotta/10">The Theory</a>
+        <a href="#boards" class="flex min-h-[48px] items-center border-b border-terracotta/10">The Boards</a>
+        <a href="#occasions" class="flex min-h-[48px] items-center border-b border-terracotta/10">Occasions</a>
+        <a href="#order" class="flex min-h-[48px] items-center">Order</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="relative">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-2 md:gap-14 md:pb-24 md:pt-16">
+        <div class="order-2 md:order-1">
+          <p class="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-ochre">
+            <span class="star">✦</span> Bespoke Grazing · UAE
+          </p>
+          <h1 class="font-serif text-[2.35rem] font-medium leading-[1.08] text-espresso sm:text-5xl lg:text-[3.6rem]">
+            Platters meant to be <em class="text-terracotta">lived, explored,</em> and devoured together.
+          </h1>
+          <p class="mt-6 max-w-md text-base leading-relaxed text-ochre sm:text-lg">
+            Artisanal grazing boards, curated pairings, and bespoke event tables crafted across the UAE.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#order" class="inline-flex min-h-[52px] items-center justify-center rounded-full bg-terracotta px-7 text-sm font-semibold tracking-wide text-ivory shadow-warm transition hover:-translate-y-0.5 hover:bg-terracottaDark">
+              Curate Your Board
+            </a>
+            <a href="#boards" class="inline-flex min-h-[52px] items-center justify-center rounded-full border border-terracotta/60 px-7 text-sm font-semibold tracking-wide text-terracotta transition hover:bg-terracotta/10">
+              Explore the Boards
+            </a>
+          </div>
+          <div class="mt-10 flex items-center gap-6 text-xs font-medium uppercase tracking-[0.16em] text-espresso/60">
+            <span>Handcrafted</span><span class="star">✦</span><span>Made to Order</span><span class="star hidden min-[400px]:inline">✦</span><span class="hidden min-[400px]:inline">UAE-wide</span>
+          </div>
+        </div>
+
+        <figure class="relative order-1 md:order-2">
+          <div class="overflow-hidden rounded-2xl shadow-warm ring-1 ring-terracotta/20">
+            <img src="candlelight_dinner.png" alt="A warm candlelit dinner table set with a Board Theory grazing platter"
+                 class="aspect-[4/5] w-full object-cover" fetchpriority="high" />
+          </div>
+          <figcaption class="absolute -bottom-5 left-4 max-w-[80%] rounded-xl border border-terracotta/20 bg-ivory/95 px-4 py-3 shadow-card backdrop-blur sm:left-6">
+            <p class="font-serif text-sm italic text-espresso">“Food that sparks conversation.”</p>
+            <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre">The Candlelight Edit</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ BRAND STORY ============ -->
+    <section id="theory" class="bg-ivory/60 py-20 md:py-28">
+      <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
+        <div class="divider mx-auto max-w-xs text-lg" aria-hidden="true"><span>✦</span></div>
+        <p class="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-ochre">Our Manifesto</p>
+        <h2 class="mt-3 font-serif text-3xl font-medium text-espresso sm:text-4xl">What’s the Board Theory?</h2>
+        <blockquote class="mt-8 font-serif text-xl italic leading-relaxed text-espresso/90 sm:text-2xl sm:leading-relaxed">
+          “The Board Theory is rooted in the simple idea of shared platters: food that sparks conversation, brings people closer, and creates connection through endless pairings. These platters are meant to be lived, explored, and devoured together!”
+        </blockquote>
+        <div class="divider mx-auto mt-10 max-w-xs text-lg" aria-hidden="true"><span>✦</span></div>
+      </div>
+    </section>
+
+    <!-- ============ CRAFT + LOOKBOOK ============ -->
+    <section id="boards" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+
+        <!-- Split feature -->
+        <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <div class="overflow-hidden rounded-2xl shadow-warm ring-1 ring-terracotta/20">
+            <img src="variety_board.png" alt="Close-up of artisanal cheeses, honeycomb, jams, fresh berries and cured meats" loading="lazy"
+                 class="aspect-[4/5] w-full object-cover md:aspect-[4/5]" />
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-ochre"><span class="star">✦</span>&nbsp; The Craft</p>
+            <h2 class="mt-3 font-serif text-3xl font-medium leading-tight text-espresso sm:text-4xl">Every board, composed by hand.</h2>
+            <p class="mt-5 text-base leading-relaxed text-espresso/80">
+              We build each platter the morning it leaves our kitchen — layering cheeses, fruit and preserves so every bite finds its pair.
+            </p>
+            <ul class="mt-8 space-y-5">
+              <li class="flex gap-4">
+                <span class="star mt-0.5 text-lg" aria-hidden="true">✦</span>
+                <div><p class="font-semibold text-espresso">Fresh, artisanal ingredients</p><p class="mt-1 text-sm leading-relaxed text-ochre">Aged cheeses, cured meats, seasonal fruit, raw honeycomb and small-batch jams.</p></div>
+              </li>
+              <li class="flex gap-4">
+                <span class="star mt-0.5 text-lg" aria-hidden="true">✦</span>
+                <div><p class="font-semibold text-espresso">Custom pairings</p><p class="mt-1 text-sm leading-relaxed text-ochre">Tailored to your guests, your preferences and the mood of the evening.</p></div>
+              </li>
+              <li class="flex gap-4">
+                <span class="star mt-0.5 text-lg" aria-hidden="true">✦</span>
+                <div><p class="font-semibold text-espresso">Handcrafted presentation</p><p class="mt-1 text-sm leading-relaxed text-ochre">Styled to be the centrepiece — ready to set down and share.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Lookbook -->
+        <div class="mt-24 text-center">
+          <div class="divider mx-auto max-w-[220px]" aria-hidden="true"><span>✦</span></div>
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-ochre">From Our Table</p>
+          <h2 class="mt-3 font-serif text-3xl font-medium text-espresso sm:text-4xl">Signature Boards</h2>
+        </div>
+
+        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-terracotta/20 bg-ivory shadow-card">
+            <div class="overflow-hidden">
+              <img src="the_cheeseboard.png" alt="The Cheeseboard — signature grazing board on dark slate" loading="lazy"
+                   class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta">Crowd Favorite • Feeds 6–10</p>
+              <h3 class="mt-2 font-serif text-2xl text-espresso">The Cheeseboard</h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-ochre">Artisanal cheeses, cured meats, fresh berries, honeycomb &amp; jams, nuts, and crackers on a signature dark slate platter.</p>
+              <button type="button" data-board="The Cheeseboard"
+                      class="book-btn mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-terracotta px-6 text-sm font-semibold text-ivory transition hover:bg-terracottaDark">
+                Book This Board
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-terracotta/20 bg-ivory shadow-card">
+            <div class="overflow-hidden">
+              <img src="olive_checkerboard.png" alt="The Olive Checkerboard — olives and cheese cubes on a silver-rimmed tray" loading="lazy"
+                   class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta">Statement Centerpiece • Custom Sizing</p>
+              <h3 class="mt-2 font-serif text-2xl text-espresso">The Olive Checkerboard</h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-ochre">Precision-styled alternating green olives and aged cheese cubes served on a vintage silver-rimmed tray.</p>
+              <button type="button" data-board="The Olive Checkerboard"
+                      class="book-btn mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-terracotta px-6 text-sm font-semibold text-ivory transition hover:bg-terracottaDark">
+                Book This Board
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-terracotta/20 bg-ivory shadow-card sm:col-span-2 sm:mx-auto sm:max-w-[calc(50%-1rem)] lg:col-span-1 lg:max-w-none">
+            <div class="overflow-hidden">
+              <img src="the_mini_cheeseboard.png" alt="The Mini Cheeseboards — ribbon-tied gift boxes with skewered bites" loading="lazy"
+                   class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta">Gifting &amp; Favors • Min. Order Applies</p>
+              <h3 class="mt-2 font-serif text-2xl text-espresso">The Mini Cheeseboards</h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-ochre">Individual ribbon-tied window gift box with wooden skewers and curated bites—ideal for dinner parties, PR drops, and corporate gifting.</p>
+              <button type="button" data-board="The Mini Cheeseboards (Boxed)"
+                      class="book-btn mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-terracotta px-6 text-sm font-semibold text-ivory transition hover:bg-terracottaDark">
+                Book This Board
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OCCASIONS ============ -->
+    <section id="occasions" class="border-y border-terracotta/15 bg-ivory/60 py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-ochre">Occasions &amp; Custom Styling</p>
+          <h2 class="mt-3 font-serif text-3xl font-medium text-espresso sm:text-4xl">For every kind of gathering</h2>
+        </div>
+
+        <div class="mt-14 grid gap-12 text-center md:grid-cols-3 md:gap-0 md:divide-x md:divide-terracotta/20">
+          <div class="px-6">
+            <svg class="mx-auto h-11 w-11 text-terracotta" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 6v6M16 6c-1.2 1.4-1.2 2.6 0 3.6 1.2-1 1.2-2.2 0-3.6Z"/><rect x="13" y="12" width="6" height="14" rx="1"/>
+              <path d="M32 8v10a5 5 0 0 1-5 0V8M29.5 18v12M26 30h7"/><path d="M6 34h36M10 34v8M38 34v8"/>
+            </svg>
+            <h3 class="mt-5 font-serif text-xl text-espresso">Intimate Dinners &amp; Majlis</h3>
+            <p class="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-ochre">Effortless hosting centerpieces tailored to your gathering.</p>
+          </div>
+          <div class="px-6">
+            <svg class="mx-auto h-11 w-11 text-terracotta" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="18" width="32" height="24" rx="1.5"/><path d="M6 12h36v6H6zM24 12v30"/>
+              <path d="M24 12c-3-6-10-6-10-2s7 2 10 2ZM24 12c3-6 10-6 10-2s-7 2-10 2Z"/>
+            </svg>
+            <h3 class="mt-5 font-serif text-xl text-espresso">Corporate &amp; PR Gifting</h3>
+            <p class="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-ochre">Custom ribbon-tied mini boxes with branded touches.</p>
+          </div>
+          <div class="px-6">
+            <svg class="mx-auto h-11 w-11 text-terracotta" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 24h40M8 24v16M40 24v16"/><circle cx="13" cy="19" r="3"/><circle cx="24" cy="18" r="4"/><circle cx="35" cy="19" r="3"/>
+              <path d="M24 4l1.4 3.6L29 9l-3.6 1.4L24 14l-1.4-3.6L19 9l3.6-1.4Z"/>
+            </svg>
+            <h3 class="mt-5 font-serif text-xl text-espresso">Bespoke Grazing Tables</h3>
+            <p class="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-ochre">Full-table styling for celebrations, engagements, and events.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER BUILDER ============ -->
+    <section id="order" class="py-20 md:py-28">
+      <div class="mx-auto max-w-2xl px-5 sm:px-8">
+        <div class="text-center">
+          <div class="divider mx-auto max-w-[220px]" aria-hidden="true"><span>✦</span></div>
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-ochre">Order via WhatsApp</p>
+          <h2 class="mt-3 font-serif text-3xl font-medium text-espresso sm:text-4xl">Curate Your Inquiry</h2>
+          <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ochre">Choose a few details and we’ll open WhatsApp with your message ready to send. We reply with availability and a quote.</p>
+        </div>
+
+        <form id="orderForm" novalidate class="mt-10 rounded-2xl border border-terracotta/20 bg-ivory p-6 shadow-warm sm:p-9">
+          <div class="space-y-6">
+            <div>
+              <label for="board" class="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-espresso"><span class="text-terracotta">01</span>&nbsp; Board Selection</label>
+              <select id="board" name="board" class="field" required>
+                <option value="" disabled selected>Select a board</option>
+                <option>The Cheeseboard</option>
+                <option>The Olive Checkerboard</option>
+                <option>The Mini Cheeseboards (Boxed)</option>
+                <option>Custom Grazing Table</option>
+              </select>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label for="date" class="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-espresso"><span class="text-terracotta">02</span>&nbsp; Event Date</label>
+                <input id="date" name="date" type="date" class="field" required />
+              </div>
+              <div>
+                <label for="emirate" class="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-espresso"><span class="text-terracotta">03</span>&nbsp; Emirate</label>
+                <select id="emirate" name="emirate" class="field" required>
+                  <option value="" disabled selected>Select emirate</option>
+                  <option>Dubai</option>
+                  <option>Sharjah</option>
+                  <option>Abu Dhabi</option>
+                  <option>Other UAE</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend class="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-espresso"><span class="text-terracotta">04</span>&nbsp; Estimated Guest Count</legend>
+              <div id="guestGroup" class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <label class="cursor-pointer"><input type="radio" name="guests" value="2–5 Guests" class="peer sr-only" required />
+                  <span class="flex min-h-[48px] items-center justify-center rounded-xl border border-terracotta/30 bg-butter px-2 text-center text-sm font-medium transition peer-checked:border-terracotta peer-checked:bg-terracotta peer-checked:text-ivory peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta/40">2–5</span></label>
+                <label class="cursor-pointer"><input type="radio" name="guests" value="6–12 Guests" class="peer sr-only" />
+                  <span class="flex min-h-[48px] items-center justify-center rounded-xl border border-terracotta/30 bg-butter px-2 text-center text-sm font-medium transition peer-checked:border-terracotta peer-checked:bg-terracotta peer-checked:text-ivory peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta/40">6–12</span></label>
+                <label class="cursor-pointer"><input type="radio" name="guests" value="15–30 Guests" class="peer sr-only" />
+                  <span class="flex min-h-[48px] items-center justify-center rounded-xl border border-terracotta/30 bg-butter px-2 text-center text-sm font-medium transition peer-checked:border-terracotta peer-checked:bg-terracotta peer-checked:text-ivory peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta/40">15–30</span></label>
+                <label class="cursor-pointer"><input type="radio" name="guests" value="30+ Guests" class="peer sr-only" />
+                  <span class="flex min-h-[48px] items-center justify-center rounded-xl border border-terracotta/30 bg-butter px-2 text-center text-sm font-medium transition peer-checked:border-terracotta peer-checked:bg-terracotta peer-checked:text-ivory peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta/40">30+</span></label>
+              </div>
+              <p class="mt-2 text-xs text-ochre">Guests</p>
+            </fieldset>
+
+            <p id="formError" class="hidden rounded-lg bg-terracotta/10 px-4 py-3 text-sm text-espresso" role="alert"></p>
+
+            <button type="submit"
+                    class="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 text-base font-semibold text-ivory shadow-warm transition hover:bg-terracottaDark">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2Zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-.99.24-3.33-.69-2.81-1.11-4.6-3.98-4.74-4.17-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.31.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.23.55.78 1.91.85 2.05.07.14.11.3.02.48-.09.18-.14.3-.28.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.16-.18.69-.8.88-1.08.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.32.07.12.07.67-.18 1.36Z"/></svg>
+              Send Inquiry on WhatsApp
+            </button>
+            <p class="text-center text-xs text-ochre"><span class="star">✦</span>&nbsp; Please book at least 24 hours in advance.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-espresso text-ivory">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
+      <div>
+        <a href="#top" aria-label="Board Theory — back to top" class="block w-[128px] leading-none text-butter">
+          <span class="block text-right text-[22px] font-bold tracking-[0.06em]">BOAR<span class="relative">D<span class="absolute -left-[5px] top-1/2 -translate-y-1/2 text-[10px] text-star" aria-hidden="true">✦</span></span></span>
+          <span class="my-[5px] block h-[2px] w-full bg-butter"></span>
+          <span class="block text-left text-[19px] tracking-[0.05em]">THEORY</span>
+        </a>
+        <p class="mt-5 max-w-xs font-serif text-sm italic leading-relaxed text-ivory/75">Platters meant to be lived, explored, and devoured together.</p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-butter">Connect</p>
+        <ul class="mt-4 space-y-1 text-sm">
+          <li><a href="https://instagram.com/boardtheory" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-3 text-ivory/85 transition hover:text-butter">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@boardtheory</a></li>
+          <li><a href="https://wa.me/971525805533" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-3 text-ivory/85 transition hover:text-butter">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6Z"/></svg>+971 52 580 5533</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-butter">Good to Know</p>
+        <ul class="mt-4 space-y-3 text-sm text-ivory/85">
+          <li class="flex gap-3"><span class="text-butter" aria-hidden="true">✦</span>Delivering across the UAE — Dubai, Sharjah, Abu Dhabi &amp; beyond.</li>
+          <li class="flex gap-3"><span class="text-butter" aria-hidden="true">✦</span>Please book at least 24 hours in advance.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-ivory/10">
+      <p class="mx-auto max-w-6xl px-5 py-6 text-xs text-ivory/50 sm:px-8">© <span id="year"></span> Board Theory. Crafted with care in the UAE.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var WA_NUMBER = '971525805533';
+
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileNav = document.getElementById('mobileNav');
+      menuBtn.addEventListener('click', function () {
+        var open = mobileNav.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mobileNav.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Date: earliest selectable is tomorrow (24-hour advance booking)
+      var dateInput = document.getElementById('date');
+      var t = new Date();
+      t.setDate(t.getDate() + 1);
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      dateInput.min = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+
+      // "Book This Board" → preselect + scroll
+      var boardSelect = document.getElementById('board');
+      var orderSection = document.getElementById('order');
+      document.querySelectorAll('.book-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          boardSelect.value = btn.getAttribute('data-board');
+          boardSelect.classList.remove('invalid');
+          orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          boardSelect.classList.remove('flash');
+          void boardSelect.offsetWidth;
+          boardSelect.classList.add('flash');
+        });
+      });
+
+      // Build WhatsApp message
+      var form = document.getElementById('orderForm');
+      var errorBox = document.getElementById('formError');
+
+      function formatDate(iso) {
+        var parts = iso.split('-');
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var board = boardSelect.value;
+        var date = dateInput.value;
+        var emirate = document.getElementById('emirate').value;
+        var guestEl = form.querySelector('input[name="guests"]:checked');
+        var guests = guestEl ? guestEl.value : '';
+
+        var missing = [];
+        [[boardSelect, board, 'a board'], [dateInput, date, 'an event date'], [document.getElementById('emirate'), emirate, 'your emirate']]
+          .forEach(function (f) { f[0].classList.toggle('invalid', !f[1]); if (!f[1]) missing.push(f[2]); });
+        if (!guests) missing.push('a guest count');
+
+        if (date && date < dateInput.min) {
+          errorBox.textContent = 'We need at least 24 hours’ notice — please choose a date from tomorrow onwards.';
+          errorBox.classList.remove('hidden');
+          dateInput.classList.add('invalid');
+          return;
+        }
+        if (missing.length) {
+          errorBox.textContent = 'Please choose ' + missing.join(', ') + '.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        errorBox.classList.add('hidden');
+
+        var msg = [
+          'Hello Board Theory! ✦',
+          '',
+          'I’d like to enquire about an order:',
+          '',
+          '• Board: ' + board,
+          '• Event date: ' + formatDate(date),
+          '• Emirate: ' + emirate,
+          '• Guests: ' + guests,
+          '',
+          'Could you share availability and pricing? Thank you!'
+        ].join('\n');
+
+        window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+
+      // Clear invalid state on change
+      form.addEventListener('change', function (e) {
+        if (e.target.classList) e.target.classList.remove('invalid');
+      });
+    })();
+  </script>
+</body>
+</html>
